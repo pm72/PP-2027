@@ -227,16 +227,45 @@
 
 # finally
 
+# try:
+#   number1 = eval(input("Enter a number1: "))
+#   number2 = eval(input("Enter a number2: "))
+
+#   result = number1 / number2
+# except Exception as e:
+#   print(e)
+# else:
+#   print("Everything is fine")
+# finally:
+#   print(result)
+#   print("The code is done")
+
+
+
+
+
+# raise from
+
+# try:
+#   raise ArithmeticError("Something went wrong") from ZeroDivisionError("Divided by zero")
+# except ArithmeticError as e:
+#   # print(e)
+#   print(e.__cause__)
+
+
+
+
 try:
-  number1 = eval(input("Enter a number1: "))
-  number2 = eval(input("Enter a number2: "))
+  number1 = input("Enter a number1: ")
+  number2 = input("Enter a number2: ")
+
+  number1 = int(number1) if '.' not in number1 else float(number1)
+  number2 = int(number2) if '.' not in number2 else float(number2)
 
   result = number1 / number2
 
   print(result)
-except Exception as e:
-  print(e)
-else:
-  print("Everything is fine")
-finally:
-  print("The code is done")
+except ZeroDivisionError:
+  print("You can't divide by zero")
+except ValueError:
+  print("Please enter a valid number")
