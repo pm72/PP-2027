@@ -164,12 +164,131 @@
 
 
 
+# scores = {
+#   'Python': 97,
+#   'Java': 92,
+# }
+
+# scores.setdefault("C++", 85)
+# scores.setdefault("Java", 100)
+
+# print(scores)
+
+
+
+
+
+# მონაცემების წაშლა
+
+# მეთოდები .clear(). .pop() და ოპერატორი del
+
+# scores = {
+#   'Python': 97,
+#   'Java': 92,
+# }
+
+# # scores.clear()
+
+# del scores['Java']
+# del scores
+
+# print(scores)
+
+
+
+
+
+# მეთოდები .pop() და .popitem()
+
 scores = {
   'Python': 97,
   'Java': 92,
 }
 
-scores.setdefault("C++", 85)
-scores.setdefault("Java", 100)
+# popped = scores.pop('Java')
+# print(scores)
+# print(popped, "\n")
 
-print(scores)
+
+# popped = scores.pop('C++')   # KeyError: 'C++'
+
+# popped = scores.pop('C++', None)
+# print(scores)
+# print(popped, "\n")
+
+
+# popped_item = scores.popitem()
+# print(scores)
+# print(popped_item)
+
+
+
+
+
+# შეგვიძლია ამ კორტეჟის განფუთვა `unpacking`:
+
+# scores = {
+#   'Python': 97,
+#   'Java': 92,
+# }
+
+# language, score = scores.popitem()
+# print(language)
+# print(score)
+
+
+
+
+# მეთოდები .keys(), .values(), .items(), ფუნქცია len(), ოპერატორი in
+
+# scores = {
+#   'Python': 97,
+#   'Java': 92,
+# }
+
+# print(scores.keys())
+# print(scores.values())
+# print(scores.items(), "\n")
+
+# print(len(scores), "\n")
+
+# print("Python" in scores)
+# print("JS" in scores)
+
+
+
+
+
+# for ციკლი ლექსიკონში
+
+# scores = {
+#   'Python': 97,
+#   'Java': 92,
+#   'C++': 80,
+# }
+
+# for i in scores:    # for i in scores..keys():
+#   print(i)
+
+# print()
+
+# for i in scores.values():
+#   print(i)
+
+# print()
+
+# for i in scores.items():
+#   print(i)
+
+
+
+
+
+scores = {
+  'Python': 97,
+  'Java': 92,
+  'C++': 80,
+}
+
+for language, score in scores.items():
+  print(language, score)
