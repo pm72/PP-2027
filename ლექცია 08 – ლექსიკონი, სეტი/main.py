@@ -200,10 +200,10 @@
 
 # მეთოდები .pop() და .popitem()
 
-scores = {
-  'Python': 97,
-  'Java': 92,
-}
+# scores = {
+#   'Python': 97,
+#   'Java': 92,
+# }
 
 # popped = scores.pop('Java')
 # print(scores)
@@ -284,11 +284,197 @@ scores = {
 
 
 
-scores = {
-  'Python': 97,
-  'Java': 92,
-  'C++': 80,
-}
+# ყველაზე ინფორმაციული მესამე შემთხვევაა. შეგვიძლია კორტეჟის განფუთვა გამოვიყენოთ:
 
-for language, score in scores.items():
-  print(language, score)
+# scores = {
+#   'Python': 97,
+#   'Java': 92,
+#   'C++': 80,
+# }
+
+# for key, value in scores.items():
+#   print(f"Key: {key}, Value: {value}")
+
+# print()
+
+# for language, score in scores.items():
+#   print(f"Language: {language}, Score: {score}")
+
+# print()
+
+# # არაპითონური სტილი
+# for i in scores:
+#   print(f"Language: {i}, Score: {scores[i]}")
+
+
+
+
+
+# # ლექსიკონის ჩართულობა – dict comprehension
+
+# # list comprehesion
+# arr = [i for i in range(31, 117) if i % 23 == 0]
+# print(arr, "\n")
+
+
+# # dict comprehension
+# # dict = {key: value for key in range(1, 6)}
+# dct = {str(i): i ** 2 for i in range(1, 6)}
+# print(dct)
+
+# dct = {str(i): i ** 2 for i in range(1, 6) if i % 2}
+# print(dct)
+
+
+
+
+
+# # ჩადგმული ლექსიკონები
+
+# student = {
+#   'name': "Anna",
+#   'age': 20,
+#   'scores': {
+#     'Python': [97, 98, 100, 89, 100, 91],
+#     'Java': (90, 100, 100, 88, 92, 93)
+#   }
+# }
+
+# print(student, "\n")
+
+# print(student['scores'])
+# print(student['scores']['Python'])
+# print(student['scores']['Java'], "\n")
+
+# scores = student['scores']
+# print(scores)
+# print(scores['Python'])
+# print(scores.get('Java'))
+# print(scores.get('C++'))
+
+
+
+
+
+
+# # დავთვალოთ საგნების ქულების საშუალო. 
+
+# student = {
+#   'name': "Anna",
+#   'age': 20,
+#   'scores': {
+#     'Python': [97, 98, 100, 89, 100, 91],
+#     'Java': (90, 100, 100, 88, 92, 93)
+#   }
+# }
+
+# print(student['scores'])
+# print(student['scores']['Python'])
+
+# avg = sum(student['scores']['Python']) / len(student['scores']['Python'])
+# print(round(avg, 2))
+
+# avg = sum(student['scores']['Java']) / len(student['scores']['Java'])
+# print(round(avg, 2))
+
+
+
+
+# # გავაკეთოთ იგივე for ციკლით. დავამატოთ რამდენიმე საგანი.
+
+# student = {
+#   'name': "Anna",
+#   'age': 20,
+#   'scores': {
+#     'Python': [97, 98, 100, 89, 100, 91],
+#     'Java': (90, 100, 100, 88, 92, 93),
+#     'C++': (89, 96, 63, 99, 100, 97),
+#     'HTML/CSS': (100, 97, 98, 99, 96),
+#     'Phisics': (85, 74, 96)
+#   }
+# }
+
+# # for scores in person['scores']:
+# #   print(scores)     # "Python  Java  C++  HTML/CSS  Phisics"
+
+# print("\nStudent's Subject Averages")
+# print('=' * 30)
+
+# for language, scores in student['scores'].items():
+#   # print(language, scores)
+#   avg = round(sum(scores) / len(scores), 2)
+#   print(f"{language}: {avg}")
+
+
+
+
+
+# სტუდენტების საგნების საშუალო მაჩვენებლები
+
+students = [
+  {
+    'name': "Anna",
+    'qge': 20,
+    'id': '01821910008',
+    'scores': {
+      'Python': (97, 98, 100, 89, 100, 91),
+      'Java': (90, 100, 100, 88, 92, 93),
+      'C++': (89, 96, 63, 99, 100, 97),
+      'HTML/CSS': (100, 97, 98, 99, 96),
+      'Phisics': (85, 74, 96),
+    }
+  },
+  {
+    'name': "Kote",
+    'age': 19,
+    'id': '40020071808',
+    'scores': {
+      'Python': (80, 85, 77, 68, 87, 77),
+      'Java': (100, 95, 89, 47, 68, 50),
+      'C++': (100, 58, 69, 89, 71, 86),
+      'HTML/CSS': (88, 94, 79, 88, 93),
+      'Phisics': (75, 91, 82),
+    }
+  },
+  {
+    'name': "Kato",
+    'age': 23,
+    'id': '61626370019',
+    'scores': {
+      'Python': (100, 100, 97, 91, 99, 92),
+      'Java': (100, 100, 100, 99, 98, 100),
+      'C++': (100, 100, 95, 95, 97, 99),
+      'HTML/CSS': (100, 94, 97, 100, 99),
+      'Phisics': (100, 100, 100),
+    }
+  },
+  {
+    'name': "Giorgi",
+    'age': 21,
+    'id': '05690010059',
+    'scores': {
+      'Python': (97, 95, 89, 90, 94, 93),
+      'Java': (100, 92, 68, 74, 88, 94),
+      'C++': (90, 90, 87, 99, 96, 98),
+      'HTML/CSS': (100, 100, 97, 92, 96),
+      'Phisics': (80, 90, 97),
+    }
+  },
+]
+
+# print(students)
+
+print("\nStudent's Subject Averages\n")
+
+for st in students:
+  # print(st, "\n")
+
+  print(st['name'])
+  print('-' * 30)
+
+  for language, scores in st['scores'].items():
+    avg = round(sum(scores) / len(scores), 2)
+
+    print(f"{language}: {avg}")
+
+  print("\n")
