@@ -582,23 +582,91 @@
 
 
 
-# filter() ფუნქცია გვეხმარება მონაცემების გაფილტვრაში...
+# # filter() ფუნქცია გვეხმარება მონაცემების გაფილტვრაში...
 
-nums = [14, 25, 23, 56, 89, 21, 47, 11, 19, 20, 8, 71]
-filter_nums = list(filter(lambda x: x % 2 == 0, nums))
+# nums = [14, 25, 23, 56, 89, 21, 47, 11, 19, 20, 8, 71]
+# filter_nums = list(filter(lambda x: x % 2 == 0, nums))
 
-print(filter_nums)
+# print(filter_nums)
+
+# # filter() ფუნქციის გამოყენება უფრო სწრაფია ვიდრე სტანდარტული ციკლი ან სიის ჩართულობა (list comprehension)
 
 
-e_mails = (
-  'ana89@gmail.com',
-  'linda55@gmail.com',
-  'sulamita@yahoo.com',
-  'agent007@hotmail.com',
-  'henry@gmail.com',
-  'kiomania@yahoo.com'
-)
+# # list comprehension
+# evens = [i for i in nums if i % 2 == 0]
 
-filter_emails = list(filter(lambda x: x.endswith('gmail.com'), e_mails))
+# print(evens, "\n")
 
-print(filter_emails)
+
+# e_mails = (
+#   'ana89@gmail.com',
+#   'linda55@gmail.com',
+#   'sulamita@yahoo.com',
+#   'agent007@hotmail.com',
+#   'henry@gmail.com',
+#   'kiomania@yahoo.com'
+# )
+
+# filter_emails = list(filter(lambda x: x.endswith('gmail.com'), e_mails))
+
+# print(filter_emails)
+
+
+
+
+
+
+# # map() და filter() ფუნქციები lambda-ს გარეშე
+
+# def odd_nums(num):
+#   return num % 2
+
+
+
+# # ====================
+# nums = (12, 58, 71, 92, 59, 61, 28, 13, 87)
+# filter_nums = tuple(filter(odd_nums, nums))
+
+# print(filter_nums)
+
+
+
+
+
+
+# # ფუნქცია reduce()
+
+# from functools import reduce
+
+# arr = [59, 47, 89, 21, 18, 36, 17]
+# sum_of_nums = reduce(lambda x, y: x + y, arr)
+
+# print(sum_of_nums)
+
+# arr = [1.6, 2.3, 0.5, 4.8]
+# mul_of_nums = reduce(lambda x, y: x * y, arr)
+
+# print(round(mul_of_nums, 2))
+
+
+
+
+
+# ფუნქცია zip()
+
+names = ('Lasha', 'Elene', 'Linda', 'Alex', "Demetre", 'Irma')
+# scores = (89, 67, 81, 98, 100, 56)
+scores = (89, 67, 81, 98, 100, 56, 98, 87, 83)
+
+students_info = tuple(zip(names, scores))
+
+print(students_info, "\n")
+
+
+names = ('Lasha', 'Elene', 'Linda', 'Alex', "Demetre", 'Irma')
+scores = (89, 67, 81, 98, 100, 56)
+cities = ('Tbilisi', 'Poti', 'Kutaisi', 'Tbilisi', 'Tbilisi', 'Telavi')
+
+students_info = tuple(zip(names, scores, cities))
+
+print(students_info, "\n")
