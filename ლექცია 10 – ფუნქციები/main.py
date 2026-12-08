@@ -501,23 +501,23 @@
 
 # სორტირება ორი პარამეტრით: ასაკით, ქულით
 
-students = [
-  ("John", 20, 85),
-  ("Ann", 19, 90),
-  ("Bob", 21, 75),
-  ("Alice", 22, 92),
-  ("Tom", 21, 69),
-  ("Tim", 19, 98),
-  ("jimi", 23, 81),
-  ("andrew", 21, 73),
-]
+# students = [
+#   ("John", 20, 85),
+#   ("Ann", 19, 90),
+#   ("Bob", 21, 75),
+#   ("Alice", 22, 92),
+#   ("Tom", 21, 69),
+#   ("Tim", 19, 98),
+#   ("jimi", 23, 81),
+#   ("andrew", 21, 73),
+# ]
 
-# result = sorted(students, key=lambda st: (st[1], st[2]))
-# result = sorted(students, key=lambda st: (st[1], st[2]), reverse=True)
-result = sorted(students, key=lambda st: (-st[1], st[2]))
+# # result = sorted(students, key=lambda st: (st[1], st[2]))
+# # result = sorted(students, key=lambda st: (st[1], st[2]), reverse=True)
+# result = sorted(students, key=lambda st: (-st[1], st[2]))
 
-for student in result:
-  print(student)
+# for student in result:
+#   print(student)
 
 
 
@@ -544,3 +544,61 @@ for student in result:
 
 # for car in sorted_cars:
 #   print(f"{car['year']:<8}{car['brand']:<12}{car['model']}")
+
+
+
+
+# ფუნქცია map
+
+# nums = list(range(1, 11))   # nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+# mapped_nums = map(lambda x: x * 2, nums)
+
+# print(mapped_nums)
+# print(*mapped_nums)
+# print(list(mapped_nums), "\n")
+
+# mapped_nums = list(map(lambda x: x * 2, nums))
+# print("Mapped nums:", mapped_nums)
+
+# mapped_evens = list(map(lambda x: x * 2 if x % 2 == 0 else x, nums))
+# mapped_odds = list(map(lambda x: x ** 2 if x % 2 else x, nums))
+
+# print("Mapped evens:", mapped_evens)
+# print("Mapped odds:", mapped_odds)
+
+
+
+
+
+# # map() ფუნქცია კარგად მუშაობს რიცხვების ერთ ნაკადას შეტანისას: 15 26 12 89 32
+
+# a, b, c = map(eval, input("Enter three numbers separated by spaces: ").split())
+# print(a + b + c, "\n")
+
+# nums = map(eval, input("Enter numbers separated by spaces: ").split())
+# print(sum(nums))
+
+
+
+
+
+# filter() ფუნქცია გვეხმარება მონაცემების გაფილტვრაში...
+
+nums = [14, 25, 23, 56, 89, 21, 47, 11, 19, 20, 8, 71]
+filter_nums = list(filter(lambda x: x % 2 == 0, nums))
+
+print(filter_nums)
+
+
+e_mails = (
+  'ana89@gmail.com',
+  'linda55@gmail.com',
+  'sulamita@yahoo.com',
+  'agent007@hotmail.com',
+  'henry@gmail.com',
+  'kiomania@yahoo.com'
+)
+
+filter_emails = list(filter(lambda x: x.endswith('gmail.com'), e_mails))
+
+print(filter_emails)
