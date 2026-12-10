@@ -215,12 +215,10 @@
 
 
 
-from typing import Any
+# student: dict[str, str | int] = {
+#   'name': 'John',
+#   'age': 20
+# }
 
-student: dict[str, str | int] = {
-  'name': 'John',
-  'age': 20
-}
-
-print(student)
-print(type(student), "\n")
+# print(student)
+# print(type(student), "\n")
