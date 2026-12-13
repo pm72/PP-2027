@@ -1,0 +1,31 @@
+document_it(squarte_it(add_nums))
+
+add_nums(3, 5)  ->  8
+
+square_it(add_nums)  ->  new_wrapper((3, 5), {})										-> 64
+
+document_it(new_wrapper((3, 5), {}))  ->  wrapper((3, 5), {})				-> 64
+
+print(wrapper((3, 5), {}))(3, 5)  ->  Running function: new_wrapper
+				      												positional argumnets: (3, 5)
+				      												Keword argumnets: {}
+				      												Running function: add_nums
+				      												Result: 64
+				      												64
+
+
+
+square_it(document_it(add_nums))
+
+add_nums(3, 5)  ->  8
+
+document_it(add_numns)  ->  wrapper((3, 5), {})											-> 8
+
+square_it(wrapper((3, 5), {}))  ->  new_wrapper((3, 5), {})					-> 64
+
+print(new_wrapper((3, 5), {}))(3, 5)  ->  Running function: wrapper
+																					Running function: add_numns
+																					positional argumnets: (3, 5)
+																					Keword argumnets: {}
+																					Result: 8
+																					64
