@@ -178,45 +178,148 @@
 # გარკვეული ფუნქციის შესრულებისთვის საჭიროა 2 წამი
 # ზოგისთვის 3 წამი...
 
-from time import time, sleep
+# from time import time, sleep
 
-def timer(performance_time=2):
-  def decorator(func):
-    def wrapper(*args, **kwargs):
-      start_time = time()
-      result = func(*args, **kwargs)
-      end_time = time()
+# def timer(performance_time=2):
+#   def decorator(func):
+#     def wrapper(*args, **kwargs):
+#       start_time = time()
+#       result = func(*args, **kwargs)
+#       end_time = time()
 
-      execution_time = end_time - start_time
+#       execution_time = end_time - start_time
 
-      print(f"Function {func.__name__} took {execution_time} seconds")
+#       print(f"Function {func.__name__} took {execution_time} seconds")
 
-      if execution_time > performance_time:
-        print("The function took a long time")
+#       if execution_time > performance_time:
+#         print("The function took a long time")
 
-      return result
+#       return result
 
-    return wrapper
+#     return wrapper
 
-  return decorator
-
-
-@timer()
-def divide(a, b):
-  sleep(2)
-  # sleep(1)
-
-  return a / b
+#   return decorator
 
 
-@timer(performance_time=1)
-def modulus(a, b):
-  # sleep(1)
+# @timer()
+# def divide(a, b):
+#   sleep(2)
+#   # sleep(1)
 
-  return a % b
+#   return a / b
 
 
-# ===============
-print(divide(10, 2), "\n")
+# @timer(performance_time=1)
+# def modulus(a, b):
+#   # sleep(1)
 
-print(modulus(10, 5))
+#   return a % b
+
+
+# # ===============
+# print(divide(10, 2), "\n")
+
+# print(modulus(10, 5))
+
+
+
+
+
+
+# =======================
+#      გენერატორები
+# =======================
+
+
+# იტერატორი
+
+# test_list = [10, 2, 6, 5, 8, 9]
+
+# # for i in test_list:
+# #   print(i)
+
+# iter_list = iter(test_list)
+
+# print(iter_list, "\n")
+
+# i = next(iter_list)
+# print(i)
+
+# i = next(iter_list)
+# print(i)
+
+# print(next(iter_list))
+# print(next(iter_list))
+# print(next(iter_list))
+# print(next(iter_list))
+
+# # print(next(iter_list))    # StopIteration
+
+
+
+
+# სულ სხვანაირად მუშაობს while.
+# ამ შემთვევაში სიის ელემენტებს ინდექსებით მივმართავთ.
+
+# test_list = [10, 2, 6, 5, 8, 9]
+
+# i = 0
+
+# while i < len(test_list):
+#   print(test_list[i])
+
+#   i += 1
+
+
+
+
+
+# ფუნქცია-გენერატორი
+
+# def generator_func(num):
+#   while True:
+#     if num < 1:
+#       break
+
+#     yield num
+
+#     num -= 1
+
+
+# # ================
+# func = generator_func(5)
+# print(func, "\n")
+
+# print(next(func))
+# print(next(func))
+# print(next(func))
+# print(next(func))
+# print(next(func))
+
+# print(next(func))     # StopIteration
+
+
+# # for item in func:
+# #   print(item)
+
+
+
+
+
+def generator_func(num):
+  while True:
+    if num < 1:
+      break
+
+    yield num
+
+    num -= 1
+
+
+# ================
+func = generator_func(5)
+print(func, "\n")
+
+print(*func)
+# print(*func)
+print(list(func))
