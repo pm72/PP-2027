@@ -641,45 +641,114 @@
 
 
 
-from time import time, sleep
+# from time import time, sleep
 
-def timer(performance_time=2):
-  def decorator(func):
-    def wrapper(*args, **kwargs):
-      start_time = time()
-      result = func(*args, **kwargs)
-      end_time = time()
+# def timer(performance_time=2):
+#   def decorator(func):
+#     def wrapper(*args, **kwargs):
+#       start_time = time()
+#       result = func(*args, **kwargs)
+#       end_time = time()
 
-      execution_time = end_time - start_time
+#       execution_time = end_time - start_time
 
-      print(f"Function {func.__name__} took {execution_time} seconds")
+#       print(f"Function {func.__name__} took {execution_time} seconds")
 
-      if execution_time > performance_time:
-        print("The function took a long time")
+#       if execution_time > performance_time:
+#         print("The function took a long time")
 
-      return result
+#       return result
 
-    return wrapper
+#     return wrapper
 
-  return decorator
-
-
-@timer()
-def divide(a, b):
-  sleep(2)
-  # sleep(1)
-
-  return a / b
+#   return decorator
 
 
-@timer(performance_time=1)
-def modulus(a, b):
-  # sleep(1)
+# @timer()
+# def divide(a, b):
+#   sleep(2)
+#   # sleep(1)
 
-  return a % b
+#   return a / b
 
 
-# ===============
-print(divide(10, 2), "\n")
+# @timer(performance_time=1)
+# def modulus(a, b):
+#   # sleep(1)
 
-print(modulus(10, 5))
+#   return a % b
+
+
+# # ===============
+# print(divide(10, 2), "\n")
+
+# print(modulus(10, 5))
+
+
+
+
+
+
+
+# საშინაო დავალეება #9-ის განხილვა ტიპების მინიშნებით – Type Hinting
+
+# # დავალება 1: მომხმარებლის პროფილის შექმნა
+
+# def create_user_profile(first_name:str, last_name:str, role:str="Student", is_active:bool=True) -> dict:
+#   user_info = {
+#     'first_name': first_name,
+#     'last_name': last_name,
+#     'role': role,
+#     'is_active': is_active
+#   }
+  
+#   return user_info
+
+
+# # =================
+# f_name = input("First name: ").strip().capitalize()
+# l_name = input("Last name: ").strip().capitalize()
+
+# print()
+
+# user = create_user_profile(f_name, l_name)
+# print(user)
+
+# print(create_user_profile(f_name, l_name, is_active=False))
+
+# print(create_user_profile(f_name, l_name, is_active=False, role="Teacher"))
+
+
+
+
+
+# დავალება 2: To-Do სიის „ხაფანგი“
+
+# არასწორი მიდგომა: ფუნქციის ყოველჯერზე გამოძახებისას task_list უნდა იყოს ცარიელი
+
+def add_task1(task_name:str, task_list:list=[]):
+  task_list.append(task_name)
+
+  return task_list
+
+
+
+# სწორი ვარიანტი
+
+def add_task2(task_name:str, task_list=None):
+  if task_list is None:
+    task_list = []
+
+  task_list.append(task_name)
+
+  return task_list
+
+
+# =================
+print(add_task1("Do homework"))
+print(add_task1("workout"))
+print(add_task1("Do homework", ['Workour', 'Run']), "\n")
+
+print(add_task2("Do homwwork"))
+print(add_task2("Run"))
+print(add_task2("Do homework", ['Workour', 'Run']))
