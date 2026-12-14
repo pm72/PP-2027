@@ -726,29 +726,29 @@
 
 # არასწორი მიდგომა: ფუნქციის ყოველჯერზე გამოძახებისას task_list უნდა იყოს ცარიელი
 
-def add_task1(task_name:str, task_list:list=[]):
-  task_list.append(task_name)
+# def add_task1(task_name:str, task_list:list=[]):
+#   task_list.append(task_name)
 
-  return task_list
-
-
-
-# სწორი ვარიანტი
-
-def add_task2(task_name:str, task_list=None):
-  if task_list is None:
-    task_list = []
-
-  task_list.append(task_name)
-
-  return task_list
+#   return task_list
 
 
-# =================
-print(add_task1("Do homework"))
-print(add_task1("workout"))
-print(add_task1("Do homework", ['Workour', 'Run']), "\n")
 
-print(add_task2("Do homwwork"))
-print(add_task2("Run"))
-print(add_task2("Do homework", ['Workour', 'Run']))
+# # სწორი ვარიანტი
+
+# def add_task2(task_name:str, task_list=None):
+#   if task_list is None:
+#     task_list = []
+
+#   task_list.append(task_name)
+
+#   return task_list
+
+
+# # =================
+# print(add_task1("Do homework"))
+# print(add_task1("workout"))
+# print(add_task1("Do homework", ['Workour', 'Run']), "\n")
+
+# print(add_task2("Do homwwork"))
+# print(add_task2("Run"))
+# print(add_task2("Do homework", ['Workour', 'Run']))
