@@ -305,6 +305,7 @@
 
 
 
+გამოვიყენოთ განფუთვა – `unpacking`
 
 def generator_func(num):
   while True:
