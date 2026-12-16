@@ -162,29 +162,40 @@
 
 
 
-# თუ ლექსიკონის მნიშვნელობა dict_values`გვინდა, მაშინ მოვიქცეთ ასე:
+# თუ ლექსიკონის მნიშვნელობა dict_values()`გვინდა, მაშინ მოვიქცეთ ასე:
 
-from typing import Any
-
-def flatten(a: list):
-  for item in a:
-    if type(item) in (list, set):
-      yield from flatten(item)
-    else:
-      yield item
+# def flatten(a: list):
+#   for item in a:
+#     if type(item) in (list, set):
+#       yield from flatten(item)
+#     else:
+#       yield item
 
 
-# ====================
-arr = [1, 2, "hello", [56, 21, {22, 78}, [1.56], 78], 0, .26, [True, 0, False, 1, {'title': 'The wolf'}]]
+# # ====================
+# arr = [1, 2, "hello", [56, 21, {22, 78}, [1.56], 78], 0, .26, [True, 0, False, 1, {'title': 'The wolf'}]]
 
-arr = list(flatten(arr))
-print(arr, "\n")
+# arr = list(flatten(arr))
+# print(arr, "\n")
 
-for item in arr:
-  if type(item) == dict:
-    i = arr.index(item)
-    del arr[i]
+# for item in arr:
+#   if type(item) == dict:
+#     i = arr.index(item)
+#     del arr[i]
 
-    arr.insert(i, *item.values())
+#     arr.insert(i, *item.values())       # items.valeus() = dict_values(['The wolf'])
 
-print(arr)
+# print(arr)
+
+
+
+
+# Generator Expressions
+
+import sys
+
+squares_list = [x ** 2 for x in range(1_000)]
+squares_gen = (x ** 2 for x in range(1_000))
+
+print(sys.getsizeof(squares_list), "bytes")
+print(sys.getsizeof(squares_gen), "bytes")
