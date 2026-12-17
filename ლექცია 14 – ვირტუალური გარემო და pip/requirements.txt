@@ -1,0 +1,8 @@
+ast_serialize==0.13.1
+Faker==40.69.0
+librt==0.17.0
+mypy==2.5.0
+mypy_extensions==1.2.0
+pathspec==1.1.1
+typing_extensions==4.16.0
+tzdata==2026.6
