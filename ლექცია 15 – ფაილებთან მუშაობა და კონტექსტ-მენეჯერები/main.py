@@ -306,10 +306,150 @@
 
 
 
-import csv
+# import csv
 
-with open("csv/data_w.csv", mode='r', encoding='utf-8') as file:
-  reader = csv.DictReader(file, delimiter='|')
+# with open("csv/data_w.csv", mode='r', encoding='utf-8') as file:
+#   reader = csv.DictReader(file, delimiter='|')
+
+#   for row in reader:
+#     print(row)
+
+
+
+
+# პროგრამას შევაქმნევინოთ csv ფაილი files დირექტორიაში (გამოვიყენოთ os მოდული და mkdir/makedirs ფუნქცია).
+
+# writer ობიექტი – მონაცემების ჩაწერა CSV ფაილში
+
+# შევქმნათ სიის/კორტეჟის სტრუქტურა და ჩავწეროთ ფაილში.
+# head = ('Name', 'Subject', 'Score')
+# data = (
+#   ('John', 'Python', 89),
+#   ('Jane', 'Python', 85),
+#   ('Tim', 'Java', 98),
+#   ('Tom', 'HTML/CSS', 78),
+# )
+
+# import os, csv
+
+# folder = "files\\csv"
+# filename = "data1.csv"
+
+# # დირექტორიის შექმნა
+# os.makedirs(folder, exist_ok=True)
+# filename = os.path.join(folder, filename)
+
+# head = ('Name', 'Subject', 'Score')
+# data = (
+#   ('John', 'Python', 89),
+#   ('Jane', 'Python', 85),
+#   ('Tim', 'Java', 98),
+#   ('Tom', 'HTML/CSS', 78),
+# )
+
+# with open(filename, mode='w', encoding='utf-8', newline='') as file:
+#   writer = csv.writer(file)
+
+#   writer.writerow(head)
+#   writer.writerows(data)
+
+
+
+
+
+# reader ობიექტი – მონაცემების წაკითხვა CSV ფაილიდან
+
+# import os, csv
+
+# folder = "files\\csv"
+# filename = "data1.csv"
+
+# # დირექტორიის შექმნა
+# os.makedirs(folder, exist_ok=True)
+# filename = os.path.join(folder, filename)
+
+# with open(filename, mode='r', encoding='utf-8') as file:
+#   reader = csv.reader(file)
+
+#   print(reader, "\n")
+
+#   for row in reader:
+#     # print(row)
+
+#     print(f"  {row[0]:<15}{row[1]:<20}{row[2]}")
+#     print("-" * 44)
+
+
+
+
+
+# Dictwriter ობიექტი – ლექსიკონის ჩაწერა ფაილში
+
+# data = (
+#   {'name': 'Dato', 'age': 25, 'phone': "555 80 70 50"},
+#   {'name': 'Nika', 'age': 23, 'phone': "595 15 18 21"},
+#   {'name': 'Koba', 'age': 27, 'phone': "557 98 97 96"},
+#   {'name': 'Lika', 'age': 22, 'phone': "599 90 95 00"},
+# )
+
+
+# import os, csv
+
+# folder = "files\\csv"
+# filename = "data2.csv"
+
+# # დირექტორიის შექმნა
+# os.makedirs(folder, exist_ok=True)
+# filename = os.path.join(folder, filename)
+
+# data = (
+#   {'name': 'Dato', 'age': 25, 'phone': "555 80 70 50"},
+#   {'name': 'Nika', 'age': 23, 'phone': "595 15 18 21"},
+#   {'name': 'Koba', 'age': 27, 'phone': "557 98 97 96"},
+#   {'name': 'Lika', 'age': 22, 'phone': "599 90 95 00"},
+# )
+
+# with open(filename, mode='w', encoding='utf-8', newline='') as file:
+#   writer = csv.DictWriter(file, fieldnames=data[0].keys())
+
+#   writer.writeheader()
+#   writer.writerows(data)
+#   writer.writerow(
+#     {
+#       'name': 'Elene',
+#       'age': 22,
+#       'phone': '558 20 57 41'
+#     }
+#   )
+
+
+
+
+
+# DictReader()ობიექტი – მონაცემების წაკითხვა ფაილიდან
+
+import os, csv
+
+folder = "files\\csv"
+filename = "data2.csv"
+
+# დირექტორიის შექმნა
+os.makedirs(folder, exist_ok=True)
+filename = os.path.join(folder, filename)
+
+with open(filename, mode='r', encoding='utf-8') as file:
+  # reader = csv.DictReader(file)
+  reader = tuple(csv.DictReader(file))
+
+  # print(reader, "\n")
+
+  head = tuple(reader[0].keys())
+
+  print(f"\n  {head[0]:<15}{head[1]:<10}{head[2]}")
+  print("-" * 41)
 
   for row in reader:
-    print(row)
+    # print(row)
+
+    print(f"  {row['name']:<15}{row['age']:<10}{row['phone']}")
+    print("-" * 41)
