@@ -244,39 +244,101 @@
 
 # კლასის ობიექტებს მივწვდეთ კლასიდან და არა ობიექტიდან
 
-class Car:
-  wheels_count = 4
-  steering_wheel = 1
+# class Car:
+#   wheels_count = 4
+#   steering_wheel = 1
 
 
-  def __init__(self, brand_name, color):
-    self.brand_name = brand_name    # ობიექტის, კლასის ეგზემპლარის ატრიბუტი
-    self.color = color              # ობიექტის, კლასის ეგზემპლარის ატრიბუტი
+#   def __init__(self, brand_name, color):
+#     self.brand_name = brand_name    # ობიექტის, კლასის ეგზემპლარის ატრიბუტი
+#     self.color = color              # ობიექტის, კლასის ეგზემპლარის ატრიბუტი
 
 
-  def start(self):
-    print(f"{self.brand_name} started")
+#   def start(self):
+#     print(f"{self.brand_name} started")
 
 
-  def turn_left(self):
-    print(f"{self.brand_name} turned left")
+#   def turn_left(self):
+#     print(f"{self.brand_name} turned left")
 
 
-  def turn_right(self):
-    print(f"{self.brand_name} turned right")
+#   def turn_right(self):
+#     print(f"{self.brand_name} turned right")
 
 
-  def stop(self):
-    print(f"{self.brand_name} stoped")
+#   def stop(self):
+#     print(f"{self.brand_name} stoped")
 
 
-# =====================
-Car.steering_wheel = 2
+# # =====================
+# Car.steering_wheel = 2
 
-car1 = Car("BMW", "Black")
-print(car1.steering_wheel)
+# car1 = Car("BMW", "Black")
+# print(car1.steering_wheel)
 
-print(f"\n{'*' * 40}\n")
+# print(f"\n{'*' * 40}\n")
 
-car2 = Car("Mercedes", "White")
-print(car2.steering_wheel)
+# car2 = Car("Mercedes", "White")
+# print(car2.steering_wheel)
+
+
+
+
+
+
+
+# class Car:
+#   wheels_count = 4
+#   steering_wheel = 1
+
+
+#   def __init__(self, brand_name, color):
+#     self.brand_name = brand_name    # ობიექტის, კლასის ეგზემპლარის ატრიბუტი
+#     self.color = color              # ობიექტის, კლასის ეგზემპლარის ატრიბუტი
+
+
+#   def start(self):
+#     print(f"{self.brand_name} started")
+
+
+#   def turn_left(self):
+#     print(f"{self.brand_name} turned left")
+
+
+#   def turn_right(self):
+#     print(f"{self.brand_name} turned right")
+
+
+#   def stop(self):
+#     print(f"{self.brand_name} stoped")
+
+
+# # =====================
+# Car.steering_wheel = 2
+
+# car1 = Car("BMW", "Black")
+
+# car1.wheels_count = 5
+# car1.color = "Silver"
+
+# print(car1.wheels_count)
+# print(car1.steering_wheel)
+# print(car1.brand_name)
+# print(car1.color)
+
+# print(f"\n{'*' * 40}\n")
+
+# car2 = Car("Mercedes", "Red")
+
+# car2.brand_name = "Mazda"
+
+# print(car2.wheels_count)
+# print(car2.steering_wheel)
+# print(car2.brand_name)
+# print(car2.color)
+
+
+
+
+title = "My_blog"
+title.encode
