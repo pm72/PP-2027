@@ -437,19 +437,22 @@ filename = "data2.csv"
 os.makedirs(folder, exist_ok=True)
 filename = os.path.join(folder, filename)
 
-with open(filename, mode='r', encoding='utf-8') as file:
-  # reader = csv.DictReader(file)
-  reader = tuple(csv.DictReader(file))
+try:
+  with open(filename, mode='r', encoding='utf-8') as file:
+    # reader = csv.DictReader(file)
+    reader = tuple(csv.DictReader(file))
 
-  # print(reader, "\n")
+    # print(reader, "\n")
 
-  head = tuple(reader[0].keys())
+    head = tuple(reader[0].keys())
 
-  print(f"\n  {head[0]:<15}{head[1]:<10}{head[2]}")
-  print("-" * 41)
-
-  for row in reader:
-    # print(row)
-
-    print(f"  {row['name']:<15}{row['age']:<10}{row['phone']}")
+    print(f"\n  {head[0]:<15}{head[1]:<10}{head[2]}")
     print("-" * 41)
+
+    for row in reader:
+      # print(row)
+
+      print(f"  {row['name']:<15}{row['age']:<10}{row['phone']}")
+      print("-" * 41)
+except FileNotFoundError:
+  print(f"File '{filename}' not found")
