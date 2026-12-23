@@ -340,5 +340,16 @@
 
 
 
-title = "My_blog"
-title.encode
+# import csv
+
+# csv.DictWriter()
+
+
+
+# title = "My blog"
+# title.
+
+
+
+
+
