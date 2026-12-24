@@ -352,4 +352,205 @@
 
 
 
+# მაგალითი.
+# შევქმნათ სტუდენტის კლასი ატრიბუტებითა და მეთოდებით.
 
+# class Student:
+#   university = "It Academy Step"
+
+
+#   def __init__(self, name, age):
+#     self.name = name
+#     self.age = age
+#     self.courses = []
+#     self.gpa = 0
+#     self.year = 1
+
+
+# # ===============
+# print(f"\n{'=' * 40}")
+
+# student1 = Student("Dato", 20)
+# print(student1.university)
+# print(student1.name)
+# print(student1.age)
+
+# print(f"\n{'=' * 40}")
+
+# student2 = Student("Ana", age=21)
+# print(student2.university)
+
+# print(f"\n{'=' * 40}")
+
+# student3 = Student(name="Giorgi", age=22)
+# print(student3.university)
+
+# print(f"\n{'=' * 40}")
+
+# student4 = Student("Elene", 19)
+# print(student4.university)
+
+
+
+
+
+# კლასის გარეთ ამდენი ბეჭდვის ფუნქცია `print` რომ გვიწერია არ არის კარგი მიდგომა.
+# ჯობია კლასში შესაბამისი მეთოდი აღვწეროთ და კლასის გარედან გამოვიძახოთ.
+
+# class Student:
+#   university = "It Academy Step"
+
+
+#   def __init__(self, name, age):
+#     self.name = name
+#     self.age = age
+#     self.courses = []
+#     self.gpa = 0
+#     self.year = 1
+
+
+#   def display(self):
+#     print(f"\n{'=' * 40}\n")
+#     print(f"University: {self.university}")
+#     print(f"Name: {self.name}")
+#     print(f"Age: {self.age}")
+#     print(f"Courses: {self.courses}")
+#     print(f"Gpa: {self.gpa}")
+#     print(f"Year: {self.year}")
+
+
+# # ===============
+# student1 = Student("Dato", 20)
+# student1.display()
+
+# student2 = Student("Ana", age=21)
+# student2.display()
+
+# student3 = Student(name="Giorgi", age=22)
+# student3.display()
+
+# student4 = Student("Elene", 19)
+# student4.display()
+
+
+
+
+
+# როგორც ხედავთ კურსები, `Gpa` და წელი ყველასთვის საერთოა. კლასში დავამატოთ შესაბამისი მეთოდები ცარიელი მონაცემების შესავსებად.
+
+# import sys
+
+# class Student:
+#   university = "It Academy Step"
+
+
+#   def __init__(self, name, age):
+#     self.name = name
+#     self.age = age
+#     self.courses = []
+#     self.gpa = 0
+#     self.year = 1
+
+
+#   def display(self):
+#     print(f"\n{'=' * 40}\n")
+#     print(f"University: {self.university}")
+#     print(f"Name: {self.name}")
+#     print(f"Age: {self.age}")
+#     print(f"Courses: {self.courses}")
+#     print(f"Gpa: {self.gpa}")
+#     print(f"Year: {self.year}")
+
+
+#   def add_course(self, course):
+#     if course not in self.courses:
+#       self.courses.append(course)
+#     else:
+#       print(f"{course} is already addedd")
+#       sys.exit()
+
+
+# # ===============
+# student1 = Student("Dato", 20)
+# student1.add_course("Python")
+# student1.add_course("Java")
+# # student1.add_course("Java")       # Java is already addedd
+# student1.display()
+
+# student2 = Student("Ana", age=21)
+# student2.display()
+
+# student3 = Student(name="Giorgi", age=22)
+# student3.display()
+
+# student4 = Student("Elene", 19)
+# student4.display()
+
+
+
+
+
+# Student კლასის ობიექტების სია
+
+import sys
+
+class Student:
+  university = "It Academy Step"
+
+
+  def __init__(self, name, age):
+    self.name = name
+    self.age = age
+    self.courses = []
+    self.gpa = 0
+    self.year = 1
+
+
+  def display(self):
+    print(f"\n{'=' * 40}\n")
+    print(f"University: {self.university}")
+    print(f"Name: {self.name}")
+    print(f"Age: {self.age}")
+    print(f"Courses: {self.courses}")
+    print(f"Gpa: {self.gpa}")
+    print(f"Year: {self.year}")
+
+
+  def add_course(self, course):
+    if course not in self.courses:
+      self.courses.append(course)
+    else:
+      print(f"{course} is already addedd")
+      sys.exit()
+
+
+# ===============
+students_data = [
+  (1, 'Dato', 20),
+  (2, 'Ana', 21),
+  (3, 'Giorgi', 22),
+  (4, 'Elene', 19),
+]
+
+students = []
+
+for student in students_data:
+  st = Student(student[1], student[2])
+  students.append(st)
+
+  # students.append(Student(student[1], student[2]))
+
+
+print(students, "\n")
+
+for st in students:
+  # print(st.name, st.courses)
+
+  if st.age > 21:
+    st.add_course('C++')
+    st.add_course('C#')
+
+  if st.gpa > 3.1:
+    st.add_course('Ruby')
+
+  st.display()
