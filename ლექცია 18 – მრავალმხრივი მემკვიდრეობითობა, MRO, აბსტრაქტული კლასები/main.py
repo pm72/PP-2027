@@ -572,83 +572,341 @@
 
 
 
-#   #     A
-#   #   /  \
-#   #  B    C
-#   #   \  /
-#   #    D
+  #        A
+  #      /  \
+  #     B    C
+  #      \  /
+  #       D
 
 
 
 
 # აბსტრაქტული კლასები – Abstract Base Classes
 
-from abc import ABC, abstractmethod
+# from abc import ABC, abstractmethod
 
-class Shape(ABC):
-  @abstractmethod
-  def area(self):
-    ...
-
-
-  @abstractmethod
-  def perimeter(self):
-    ...
+# class Shape(ABC):
+#   @abstractmethod
+#   def area(self):
+#     ...
 
 
-class Circle(Shape):
-  def __init__(self, radius):
-    self.radius = radius
+#   @abstractmethod
+#   def perimeter(self):
+#     ...
 
 
-  def area(self):
-    return 3.14 * self.radius ** 2
+# class Circle(Shape):
+#   def __init__(self, radius):
+#     self.radius = radius
 
 
-  def perimeter(self):
-    return 2 * 3.14 * self.radius
+#   def area(self):
+#     return 3.14 * self.radius ** 2
 
 
-class Rectangle(Shape):
-  def __init__(self, width, height):
-    self.width = width
-    self.height = height
+#   def perimeter(self):
+#     return 2 * 3.14 * self.radius
 
 
-  def area(self):
-    return self.width * self.height
+# class Rectangle(Shape):
+#   def __init__(self, width, height):
+#     self.width = width
+#     self.height = height
 
 
-  def perimeter(self):
-    return 2 * (self.width + self.height)
+#   def area(self):
+#     return self.width * self.height
 
 
-class Trainglw(Shape):
-  def __init__(self, a, b, c):
-    self.a = a
-    self.b = b
-    self.c = c
+#   def perimeter(self):
+#     return 2 * (self.width + self.height)
 
 
-  def area(self):
-    p = self.perimeter() / 2
-
-    return (p * (p - self.a) * (p - self.b) * (p - self.c)) ** 0.5
-
-
-  def perimeter(self):
-    return self.a + self.b + self.c
+# class Traingle(Shape):
+#   def __init__(self, a, b, c):
+#     self.a = a
+#     self.b = b
+#     self.c = c
 
 
-# ==================
-circle1 = Circle(5)
-print("Circle area:", circle1.area())
-print("Circumference:", circle1.perimeter(), "\n")
+#   def area(self):
+#     p = self.perimeter() / 2
 
-rect1 = Rectangle(20, 10)
-print("Rectangle area:", rect1.area())
-print("Rectangle perimeter:", rect1.perimeter(), "\n")
+#     return (p * (p - self.a) * (p - self.b) * (p - self.c)) ** 0.5
 
-triangle1 = Trainglw(3, 4, 5)
-print("Triangle area:", triangle1.area())
-print("Treinagle perimeter:", triangle1.perimeter(), "\n")
+
+#   def perimeter(self):
+#     return self.a + self.b + self.c
+
+
+# # ==================
+# circle1 = Circle(5)
+# print("Circle area:", circle1.area())
+# print("Circumference:", circle1.perimeter(), "\n")
+
+# rect1 = Rectangle(20, 10)
+# print("Rectangle area:", rect1.area())
+# print("Rectangle perimeter:", rect1.perimeter(), "\n")
+
+# triangle1 = Traingle(3, 4, 5)
+# print("Triangle area:", triangle1.area())
+# print("Treinagle perimeter:", triangle1.perimeter(), "\n")
+
+
+
+
+
+
+# ==========================
+# მაგიური მეთოდები – Magic Methods
+
+# მეთოდები __str__(), __repr__(), __format__()
+
+# class Vector:
+#   def __init__(self, x, y):
+#     self.x = x
+#     self.y = y
+
+
+#   def __str__(self):
+#     return f"{self.x}, {self.y}"
+
+
+#   def __repr__(self):
+#     return f"Vector({self.x}, {self.y})"
+
+
+#   def __format__(self, format_spec):
+#     if format_spec == "x":
+#       return str(self.x)
+#     elif format_spec == "y":
+#       return f"{self.y}"
+
+#     return f"Point({self.x}, {self.y})"
+
+
+# # ==================
+# vector1 = Vector(1, 2)
+
+# print(vector1)
+# print(repr(vector1), "\n")
+
+# print(f"{vector1}")
+# print(f"{vector1.x}")
+# print(f"{vector1.y}\n")
+
+# print(format(vector1))
+# print(format(vector1, "x"))
+# print(format(vector1, "y"), "\n")
+
+
+# # __format__() განსაკუთრებით გამოსადეგია მაშინ, როდესაც ერთი ობიექტის სხვადასხვა ფორმატით წარმოდგენა გვჭირდება.
+
+
+
+
+# მეთოდი __call__()
+
+# class Person:
+#   def __init__(self, name):
+#     self.name = name
+
+#   def __call__(self):
+#     return f"Hello, {self.name}!"
+
+
+# # ================
+# p1 = Person("John")
+
+# print(p1())
+
+
+
+
+# __call__() მეთოდი პარამეტრებით
+
+# class Calculator:
+#   def __call__(self, a, b):
+#     return a + b
+
+
+# # ====================
+# calc = Calculator()
+
+# print(calc(10, 20))
+# print(calc(50, 30))
+
+
+
+
+
+
+
+# __call__() და __init__() მეთოდების განსხვავება
+
+# class Counter:
+#   def __init__(self):
+#     self.count = 0
+
+#     print("__init__ called")
+
+
+#   def __call__(self):
+#     self.count += 1
+
+#     return self.count
+
+
+# # ======================
+# counter = Counter()
+
+# print(counter())
+# print(counter())
+# print(counter())
+
+# print(counter.__call__())
+
+
+
+
+
+
+
+# __callable() ფუნქცია__
+
+# class A:
+#   pass
+
+
+# class B:
+#   def __call__(self):
+#     print("Called!")
+
+
+# # ================
+# a = A()
+# b = B()
+
+# print(callable(a))
+# print(callable(b))
+
+
+
+
+
+
+# დესკრიპტორები – Descriptors
+
+# class PositiveNumber:
+#   """Enforces positive numeric values"""
+  
+  
+#   def __init__(self, name):
+#     self.name = f"_{name}"
+
+
+#   def __get__(self, instance, owner):
+#     if instance is None:
+#       return self
+
+#     return getattr(instance, self.name)
+  
+  
+#   def __set__(self, instance, value):
+#     if value < 0:
+#       raise ValueError(f"{self.name} must be positive")
+
+#     setattr(instance, self.name, value)
+
+
+#   def __delete__(self, instance):
+#     raise AttributeError("Cannot delete attribute")
+
+
+# class BankAccount:
+#   balance = PositiveNumber("balance")
+#   credit_limit = PositiveNumber("credit_limit")
+  
+  
+#   def __init__(self, balance=0, credit_limit=1000):
+#     self.balance = balance
+#     self.credit_limit = credit_limit
+
+
+# # ===============
+# acc = BankAccount(500)
+
+# print(acc.balance) # 500
+
+# acc.balance = -100 # Raises ValueError
+
+# # acc.balance = 100
+# # print(acc.balance)
+
+
+
+
+
+# კონტექსტ მენეჯერი – Context Manager
+
+# class FileManager:
+#   def __init__(self, file_name, mode):    
+#     self.file_name = file_name
+#     self.mode = mode
+
+
+#   def __enter__(self):
+#     print("Entering...")
+
+#     self.file = open(self.file_name, self.mode)
+
+#     return self.file
+
+
+#   def __exit__(self, exc_type, exc, tb):
+#     print("Exiting...")
+
+#     self.file.close()
+
+
+# # ==================
+# with FileManager("test.txt", mode='w') as f:
+#   f.write("Hello, world!")
+
+# print("Done...")
+
+
+
+
+
+
+# მომხმარებლის მიერ განსაზღვრული გამონაკლისები – Custom Exceptions
+
+from datetime import datetime
+
+
+class BankingError(Exception):
+  """Base class for all banking-related errors."""
+
+
+  def __init__(self, message, account_id=None):
+    super().__init__(message)
+
+    self.account_id = account_id
+    self.timestamp = datetime.now()
+
+
+def main(balance):
+  if balance < 0:
+    raise BankingError(f"Balance cannot be negative")
+
+
+# ===============
+# main(-100)
+
+try:
+  main(-100)
+except BankingError as e:
+  # print(e)
+  print(e, BankingError(e).timestamp)
